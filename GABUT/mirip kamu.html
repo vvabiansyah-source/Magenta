@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#1e1e1e;
+    font-family:Arial, sans-serif;
+    color:white;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#ff4b5c;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#hasil{
+    display:none;
+    margin-top:20px;
+    text-align:center;
+}
+
+img{
+    width:500px;
+    margin-top:15px;
+    border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<button id="tombol">Klik Aku 😏</button>
+
+<div id="hasil">
+    <h1>Eh Kembaran Ku 🐒</h1>
+    <img src="Macaca_nigra_self-portrait_large.jpg">
+</div>
+
+<script>
+const tombol = document.getElementById("tombol");
+const hasil = document.getElementById("hasil");
+
+let terbuka = false;
+
+function toggle(){
+    if(!terbuka){
+        hasil.style.display = "block";
+        tombol.textContent = "Kembali";
+        terbuka = true;
+    } else {
+        hasil.style.display = "none";
+        tombol.textContent = "Klik Aku 😏";
+        terbuka = false;
+    }
+}
+
+tombol.addEventListener("click", toggle);
+
+// ENTER untuk klik tombol
+document.addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+        toggle();
+    }
+});
+</script>
+
+</body>
+</html>
